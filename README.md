@@ -89,27 +89,44 @@ We welcome contributions.
 -   **Backend:** Python, FastAPI, SQLite
 
 ### Build from Source
-```bash
-# 1. Clone Repository
-git clone https://github.com/EIrno/Cracked-Oura.git
-cd Cracked-Oura
 
-# 2. Setup Backend
+The desktop app uses Electron and React for its interface and Python 3 for its local
+FastAPI backend. Node.js 20.19+ (or 22.12+) and Python 3 are required for development;
+the packaged app bundles the backend.
+
+Create the backend environment and install its dependencies:
+
+**Windows (PowerShell):**
+```powershell
 cd backend
-python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
-pip install -r requirements.txt
+py -3 -m venv venv
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+cd ..\frontend
+npm install
+npm run dev
+```
 
-# 3. Setup Frontend
+**macOS/Linux:**
+```bash
+cd backend
+python3 -m venv venv
+./venv/bin/python -m pip install -r requirements.txt
 cd ../frontend
 npm install
 npm run dev
 ```
 
+`npm run dev` starts the Vite development server and Electron desktop window. The
+Electron app starts the backend from `backend/venv` automatically.
+
 ### Build for Production
-To create a standalone application installer:
+To create a standalone application installer for your current operating system:
 ```bash
 cd frontend
 npm run build
-# Output will be in frontend/dist-electron/
 ```
+The installer output is placed in `frontend/dist/`. The build uses the
+platform-specific Python executable in `backend/venv` and PyInstaller to bundle the
+backend; it does not require activating the virtual environment. The local Windows
+build skips signing and editing the app executable, so Windows Developer Mode or
+administrator privileges are not required; the app still runs normally.

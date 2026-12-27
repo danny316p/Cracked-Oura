@@ -10,7 +10,7 @@ let mainWindow;
 let pythonProcess = null;
 let tray = null;
 let isQuitting = false;
-const isDev = process.env.NODE_ENV === 'development';
+const isDev = !electron_1.app.isPackaged;
 function createTray() {
     // We are in shell/electron/main.ts (compiled to dist-electron/main.js)
     // So __dirname is shell/dist-electron
