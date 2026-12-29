@@ -4,18 +4,28 @@
   "version": "0.0.0",
   "description": "Cracked Oura Dashboard",
   "author": "Elmo Ahorinta",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
   "type": "module",
   "main": "dist-electron/main.js",
   "scripts": {
+    "check:node": "node scripts/check-node-version.cjs",
+    "preinstall": "npm run check:node",
+    "predev": "npm run check:node",
+    "predev:react": "npm run check:node",
+    "predev:electron": "npm run check:node",
+    "prebuild": "npm run check:node",
     "dev": "concurrently \"npm run dev:react\" \"npm run dev:electron\"",
     "dev:react": "vite",
-    "dev:electron": "wait-on tcp:5173 && tsc -p electron/tsconfig.json && echo '{\"type\":\"commonjs\"}' > dist-electron/package.json && NODE_ENV=development electron .",
-    "build:backend": "cd ../backend && ./venv/bin/python -m PyInstaller --noconfirm build.spec && cd ../frontend",
-    "build": "node -e \"require('fs').rmSync('dist', {recursive: true, force: true})\" && npm run build:backend && tsc -b && vite build && tsc -p electron/tsconfig.json && echo '{\"type\":\"commonjs\"}' > dist-electron/package.json && electron-builder",
+    "dev:electron": "wait-on tcp:5173 && tsc -p electron/tsconfig.json && node -e \"require('fs').writeFileSync('dist-electron/package.json', JSON.stringify({type:'commonjs'}, null, 2) + '\\n')\" && electron .",
+    "build:backend": "node scripts/build-backend.cjs",
+    "build": "node -e \"require('fs').rmSync('dist', {recursive: true, force: true})\" && npm run build:backend && tsc -b && vite build && tsc -p electron/tsconfig.json && node -e \"require('fs').writeFileSync('dist-electron/package.json', JSON.stringify({type:'commonjs'}, null, 2) + '\\n')\" && electron-builder --config.win.signAndEditExecutable=false",
     "lint": "eslint .",
     "preview": "vite preview"
   },
   "build": {
+    "publish": null,
     "extraResources": [
       {
         "from": "../backend/dist/backend",
@@ -60,7 +70,7 @@
     "lucide-react": "^0.562.0",
     "react": "^19.2.0",
     "react-chartjs-2": "^5.3.1",
-    "react-day-picker": "^8.10.1",
+    "react-day-picker": "^9.12.0",
     "react-dom": "^19.2.0",
     "react-grid-layout": "^2.1.1",
     "react-is": "^19.2.3",

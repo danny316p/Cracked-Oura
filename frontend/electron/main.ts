@@ -7,7 +7,7 @@ let pythonProcess: ChildProcess | null = null;
 let tray: Tray | null = null;
 let isQuitting = false;
 
-const isDev = process.env.NODE_ENV === 'development';
+const isDev = !app.isPackaged;
 
 function createTray() {
     // We are in shell/electron/main.ts (compiled to dist-electron/main.js)
