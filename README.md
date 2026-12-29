@@ -91,8 +91,15 @@ We welcome contributions.
 ### Build from Source
 
 The desktop app uses Electron and React for its interface and Python 3 for its local
-FastAPI backend. Node.js 20.19+ (or 22.12+) and Python 3 are required for development;
-the packaged app bundles the backend.
+FastAPI backend. Install Node.js 20.19 or later in the 20.x line, or 22.12 or later
+(Node.js 21 is not supported), plus Python 3. The frontend rejects unsupported Node.js
+versions during dependency installation and before starting or building the app; npm
+also enforces the declared Node.js engine. The packaged app bundles the backend.
+
+Check the installed Node.js version before setup:
+```bash
+node --version
+```
 
 Create the backend environment and install its dependencies:
 

@@ -4,9 +4,18 @@
   "version": "0.0.0",
   "description": "Cracked Oura Dashboard",
   "author": "Elmo Ahorinta",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
   "type": "module",
   "main": "dist-electron/main.js",
   "scripts": {
+    "check:node": "node scripts/check-node-version.cjs",
+    "preinstall": "npm run check:node",
+    "predev": "npm run check:node",
+    "predev:react": "npm run check:node",
+    "predev:electron": "npm run check:node",
+    "prebuild": "npm run check:node",
     "dev": "concurrently \"npm run dev:react\" \"npm run dev:electron\"",
     "dev:react": "vite",
     "dev:electron": "wait-on tcp:5173 && tsc -p electron/tsconfig.json && node -e \"require('fs').writeFileSync('dist-electron/package.json', JSON.stringify({type:'commonjs'}, null, 2) + '\\n')\" && electron .",
